@@ -7,7 +7,6 @@ import identityCategory from './categories/priority-3/identityResponses';
 import generalCategory from './categories/priority-4/generalResponses';
 
 export function initializeResponses() {
-  // Register categories in priority order
   responseManager.registerCategory(musicCategory);
   responseManager.registerCategory(youtubeCategory);
   responseManager.registerCategory(imageCategory);

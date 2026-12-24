@@ -1,19 +1,43 @@
 import { ResponseCategory, ChatResponse } from '../../types';
 import { loadMarkdownFile } from '../../utils/markdownLoader';
-import { lastfm } from '../../services/lastfm';
+import { lastfm } from '../../services/lastfm'; //broken rn
 
 // Keywords for KGLW and music-related content
 const MUSIC_KEYWORDS = [
   'king gizzard', 'kglw', 'gizzard', 'album', 'song', 'track',
   'nonagon', 'polygondwanaland', 'fishing for fishies', 'gumboot',
-  'murder of the universe', 'butterfly 3000', 'infest'
+  'murder of the universe', 'butterfly 3000', 'infest', 'microtonal',
+  'flying', 'banana', 'quarters', 'paper mache', 'sketches', 'brunswick'
 ];
 
 // Album markdown file mappings
 const ALBUM_MARKDOWN_FILES = {
   'nonagon infinity': 'albums/nonagon-infinity',
   'polygondwanaland': 'albums/polygondwanaland',
-  // Add more albums...
+  'fishing for fishies': 'albums/fishing-for-fishies',
+  // Add more albums as we create their markdown files
+};
+
+// Plain text responses for general music topics
+const MUSIC_RESPONSES = {
+  general: [
+    "King Gizzard & The Lizard Wizard are known for their incredibly diverse musical style and prolific output!",
+    "KGLW has released over 20 studio albums, each exploring different genres and concepts.",
+    "The band is famous for releasing multiple albums in a single year, including five albums in 2017!",
+  ],
+  live: [
+    "KGLW's live performances are legendary for their energy and marathon-length setlists.",
+    "The band often performs extended versions of their songs live, with unique transitions between tracks.",
+    "Their live shows feature amazing extended jams and medleys of their songs.",
+  ],
+  members: [
+    "The core members of KGLW are Stu Mackenzie, Ambrose Kenny-Smith, Joey Walker, Cook Craig, Lucas Harwood, and Michael Cavanagh.",
+    "Most members of the band are multi-instrumentalists, often switching instruments during live shows.",
+  ],
+  recording: [
+    "Many KGLW albums were recorded in their own studio, Flightless Records HQ in Melbourne.",
+    "The band is known for experimenting with different recording techniques and equipment.",
+  ]
 };
 
 const musicCategory: ResponseCategory = {
